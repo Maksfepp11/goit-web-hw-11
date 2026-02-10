@@ -1,6 +1,7 @@
 from sqlalchemy import Column, Integer, String, Date, Text, ForeignKey
 from sqlalchemy.orm import relationship
 from database import Base
+from sqlalchemy import Column, Integer, String, Boolean, ForeignKey, DateTime 
 
 class User(Base):
     __tablename__ = "users"
@@ -8,6 +9,8 @@ class User(Base):
     email = Column(String, unique=True, index=True, nullable=False)
     password = Column(String, nullable=False)
     refresh_token = Column(String, nullable=True)
+    confirmed = Column(Boolean, default=False) 
+    avatar = Column(String, nullable=True)     
 
 class Contact(Base):
     __tablename__ = "contacts"
@@ -20,3 +23,4 @@ class Contact(Base):
     additional_data = Column(Text, nullable=True)
     user_id = Column(Integer, ForeignKey("users.id"), nullable=True)
     user = relationship("User", backref="contacts")
+    

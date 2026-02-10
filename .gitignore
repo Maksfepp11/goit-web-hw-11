@@ -1,13 +1,24 @@
 
+.env
+.env.*
+!.env.example
+
 venv/
 ENV/
+.venv/
+env/
+
 
 __pycache__/
 *.py[cod]
+*$py.class
+.pytest_cache/
 
 
 *.db
-db.sqlite3
-
+*.sqlite3
+postgres_data/
 .vscode/
 .idea/
+.history/
+.docker/
