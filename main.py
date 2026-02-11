@@ -42,7 +42,7 @@ async def signup(body: schemas.UserCreate, request: Request, db: Session = Depen
     db.commit()
     db.refresh(new_user)
     
-    await services.send_email(new_user.email, str(request.base_url))
+    await services.send_email(new_user.email, new_user.email.split('@')[0], str(request.base_url))
     return new_user
 
 @app.get("/confirm_email/{token}")

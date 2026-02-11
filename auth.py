@@ -6,6 +6,8 @@ from fastapi import Depends, HTTPException, status
 from fastapi.security import OAuth2PasswordBearer
 from sqlalchemy.orm import Session
 import database, models
+from models import Contact
+from schemas import ContactBase
 
 SECRET_KEY = "SECRET_KEY" 
 ALGORITHM = "HS256"
@@ -57,3 +59,18 @@ def get_email_from_token(token: str):
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="Invalid token for email verification"
         )
+    
+def get_contacts(skip: int, limit: int, db: Session):
+    """
+    Отримує список контактів із бази даних з підтримкою пагінації.
+
+    :param skip: Кількість записів, які слід пропустити.
+    :type skip: int
+    :param limit: Максимальна кількість записів для повернення.
+    :type limit: int
+    :param db: Сесія бази даних SQLAlchemy.
+    :type db: Session
+    :return: Список об'єктів контактів.
+    :rtype: List[Contact]
+    """
+    return db.query(Contact).offset(skip).limit(limit).all()
